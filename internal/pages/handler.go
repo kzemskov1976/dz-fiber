@@ -1,9 +1,15 @@
 package pages
 
-import "github.com/gofiber/fiber/v2"
+import (
+	"github.com/gofiber/fiber/v2"
+)
 
 type PagesHandler struct {
 	router fiber.Router
+}
+
+type topmenu struct {
+	Menu []string
 }
 
 func NewHandler(router fiber.Router) {
@@ -14,5 +20,17 @@ func NewHandler(router fiber.Router) {
 }
 
 func (h *PagesHandler) home(c *fiber.Ctx) error {
-	return c.SendString("Hello")
+	mainMenu := &topmenu{
+		Menu: []string{
+			"Еда",
+			"Животные",
+			"Машины",
+			"Спорт",
+			"Музыка",
+			"Технологии",
+			"Прочее",
+		},
+	}
+	// return c.SendString("Hello")
+	return c.Render("main", mainMenu)
 }
