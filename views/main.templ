@@ -1,0 +1,14 @@
+package views
+
+import "fiber/dz/views/layout"
+
+templ Main() {
+    @layout.Layout(layout.LayoutProps{
+        Title: "Название сайта",
+        MetaDescription: "Описание сайта",
+    }) {
+    <main>
+        @layout.Header()
+    </main>
+    }
+}

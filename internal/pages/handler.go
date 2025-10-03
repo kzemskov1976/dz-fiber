@@ -1,6 +1,9 @@
 package pages
 
 import (
+	"fiber/dz/pkg/tadapter"
+	"fiber/dz/views"
+
 	"github.com/gofiber/fiber/v2"
 )
 
@@ -20,17 +23,19 @@ func NewHandler(router fiber.Router) {
 }
 
 func (h *PagesHandler) home(c *fiber.Ctx) error {
-	mainMenu := &topmenu{
-		Menu: []string{
-			"Еда",
-			"Животные",
-			"Машины",
-			"Спорт",
-			"Музыка",
-			"Технологии",
-			"Прочее",
-		},
-	}
+	// mainMenu := &topmenu{
+	// 	Menu: []string{
+	// 		"Еда",
+	// 		"Животные",
+	// 		"Машины",
+	// 		"Спорт",
+	// 		"Музыка",
+	// 		"Технологии",
+	// 		"Прочее",
+	// 	},
+	// }
 	// return c.SendString("Hello")
-	return c.Render("main", mainMenu)
+	// return c.Render("main", mainMenu)
+	components := views.Main()
+	return tadapter.Render(c, components)
 }

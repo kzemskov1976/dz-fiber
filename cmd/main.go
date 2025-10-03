@@ -8,7 +8,6 @@ import (
 
 	"github.com/gofiber/fiber/v2"
 	"github.com/gofiber/fiber/v2/middleware/recover"
-	"github.com/gofiber/template/html/v2"
 	slogfiber "github.com/samber/slog-fiber"
 )
 
@@ -17,17 +16,17 @@ func main() {
 	conf := config.NewConfig()
 	logConfig := config.NewLoggerConfig()
 	customLogger := logger.NewLogger(logConfig)
-	engine := html.New("./html", ".html")
+	// engine := html.New("./html", ".html")
 
 	fmt.Println(conf)
 
 	app := fiber.New(fiber.Config{
-		Views: engine,
+		// Views: engine,
 	})
 	app.Use(slogfiber.New(customLogger))
+	app.Static("/public", "./public")
 	app.Use(recover.New())
 
 	pages.NewHandler(app)
 	app.Listen(fmt.Sprintf(":%d", conf.Port))
-
 }
