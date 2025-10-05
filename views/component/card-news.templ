@@ -1,0 +1,39 @@
+package components
+
+templ CardNews(imagePath, header, description string) {
+    @CadrNewsStyle()
+    <div class="card_news">
+        <img src={ imagePath } class="card_news_img" >
+        <h1 class="card_news_header">{ header }</h1>
+        <h5 class="card_news_description">{ description }</h5>
+    </div>
+}
+
+templ CadrNewsStyle() {
+    <style>
+        .card_news {
+            width: 300px;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(255, 255, 255, 0.5);
+            border-radius: 8px;            
+        }
+        .card_news_img {
+            width: 250px;
+            height: 100px;
+            border-radius: 8px;
+        }
+        .card_news_header {
+            color: white;
+            font-size: 3em;
+            text-align: center;              
+        }
+        .card_news_description {
+            color: white;
+            font-size: 3em;
+            text-align: center;                 
+        }
+    </style>
+}
