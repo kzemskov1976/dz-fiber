@@ -2,6 +2,7 @@ package main
 
 import (
 	"fiber/dz/config"
+	"fiber/dz/internal/api"
 	"fiber/dz/internal/pages"
 	"fiber/dz/pkg/logger"
 	"fmt"
@@ -28,5 +29,6 @@ func main() {
 	app.Use(recover.New())
 
 	pages.NewHandler(app)
+	api.NewHandler(app)
 	app.Listen(fmt.Sprintf(":%d", conf.Port))
 }

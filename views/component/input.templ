@@ -1,0 +1,28 @@
+package components
+
+type InputProps struct {
+    Description string
+    Name string
+}
+
+templ Input(props InputProps) {
+    @InputStyle()
+    <span>{props.Description}</span>
+    <input name={props.Name} class="input" />
+}
+
+templ InputStyle() {
+    <style>
+        .input {
+            height: 80px;
+            padding: 20px;
+            border-radius: 20px;
+            background: var(--color-white);
+            border: none;
+        }
+
+        .input::placeholder {
+            color: var(--color-gray);
+        }
+    </style>
+}

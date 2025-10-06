@@ -1,0 +1,60 @@
+package widgets
+
+import "fiber/dz/views/component"
+
+templ RegisterForm() {
+    @RegisterFormStyle()
+    <div class="register-form">
+        <p class="register-form__text">Регистрация на сайте</p>
+        <form hx-post="/api/register" hx-trigger="submit">
+            <div class="register-form__inputs">
+                @components.Input(components.InputProps{
+                    Description: "Имя",
+                    Name: "name",
+                })
+                @components.Input(components.InputProps{
+                    Description: "Email",
+                    Name: "email",
+                })
+                @components.Input(components.InputProps{
+                    Description: "Пароль",
+                    Name: "password",
+                })
+            </div>
+            @components.RegisterButton() {
+                <div>Отправить</div>
+            }
+        </form>
+    </div>
+}
+
+templ RegisterFormStyle() {
+    <style>
+        .register-form {
+            max-width: 500px;
+            width: 100%;
+        }
+        .register-form form{
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .register-form__text {
+            overflow: hidden;
+            color: var(--color-black);
+            text-align: center;
+            white-space: nowrap;
+            font-size: 16px;
+            font-weight: 400;
+            margin-bottom: 60px;
+        }
+        .register-form__inputs {
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px 24px;
+            margin-bottom: 30px;
+        }    
+    </style>
+}

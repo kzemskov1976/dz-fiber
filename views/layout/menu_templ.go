@@ -35,7 +35,7 @@ func Menu() templ.Component {
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
-		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<div class=\"menu\"><div class=\"top_menu\"><div class=\"menu_left\"><a class=\"menu_click\">Новости</a> <a class=\"menu_click\">Категории</a> <a class=\"menu_click\">Контакты</a></div><div class=\"menu_right\"><form action=\"\" method=\"get\" class=\"search_form\"><input name=\"s\" placeholder=\"Найти новость...\" type=\"search\" class=\"search_input\"> <button type=\"submit\" class=\"search_button\"></button></form><a class=\"menu_click\">Вход</a> <a class=\"menu_click\">Регистрация</a></div></div></div><div class=\"menu\"><div class=\"category\">")
+		templ_7745c5c3_Err = templruntime.WriteString(templ_7745c5c3_Buffer, 1, "<div class=\"menu\"><div class=\"top_menu\"><div class=\"menu_left\"><a class=\"menu_click\">Новости</a> <a class=\"menu_click\">Категории</a> <a class=\"menu_click\">Контакты</a></div><div class=\"menu_right\"><form action=\"\" method=\"get\" class=\"search_form\"><input name=\"s\" placeholder=\"Найти новость...\" type=\"search\" class=\"search_input\"> <button type=\"submit\" class=\"search_button\"></button></form><a class=\"menu_click\">Вход</a> <a class=\"menu_click\" href=\"/register\">Регистрация</a></div></div></div><div class=\"menu\"><div class=\"category\">")
 		if templ_7745c5c3_Err != nil {
 			return templ_7745c5c3_Err
 		}
