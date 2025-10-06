@@ -1,0 +1,142 @@
+package layout
+
+import "fiber/dz/views/component"
+
+templ Menu() {
+    @MenuStyle()
+    <div class="menu">
+        <div class="top_menu">
+            <div class="menu_left">
+                <a class="menu_click">Новости</a>
+                <a class="menu_click">Категории</a>
+                <a class="menu_click">Контакты</a>
+            </div>
+            <div class="menu_right">
+                <form action="" method="get" class="search_form">
+                    <input name="s" placeholder="Найти новость..." type="search" class="search_input">
+                    <button type="submit" class="search_button"></button>
+                </form>
+                <a class="menu_click">Вход</a>
+                <a class="menu_click" href="/register">Регистрация</a>
+            </div>
+        </div>
+    </div>
+    <div class="menu">
+        <div class="category">
+            @components.LinkButton("/food") {
+                <span>#Еда</span>
+            }
+            @components.LinkButton("/animals") {
+                <span>#Животные</span>
+            }
+            @components.LinkButton("/cars") {
+                <span>#Машины</span>
+            }
+            @components.LinkButton("/sport") {
+                <span>#Спорт</span>
+            }
+            @components.LinkButton("/music") {
+                <span>#Музыка</span>
+            }
+            @components.LinkButton("/technology") {
+                <span>#Технологии</span>
+            }
+            @components.LinkButton("/other") {
+                <span>#Прочее</span>
+            }
+        </div>
+    </div>
+    <div class="footer">
+        @components.Footer("Правила обработки персональных данных")
+        <div class="copyrights">
+            @components.Footer("Все права защищены 2025")
+        </div>
+    </div>
+}
+
+templ MenuStyle() {
+    <style>
+        .menu {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px 0;
+            max-width: 1290px;
+            // align-items: center;
+            width: 100%;
+        }
+
+        .category {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+        .top_menu {
+            display: flex;
+            gap: 20px;
+            width: 100%;
+            justify-content: space-between;
+        }
+        .menu_click {
+            text-decoration: none;
+            color: var(--color-primary);
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .menu_click:hover {
+            color: var(--color-primary-hover);
+        }
+        .menu_left {
+            margin-right: auto;
+            gap: 20px;
+            display: flex;
+        }
+        .menu_right {
+            margin-left: auto;
+            gap: 20px;
+            display: flex;
+        }
+        .search_form {
+            position: relative;
+            width: 300px;
+            margin: 0 auto;
+            background: #A3D0C3;
+            border-radius: 8px;
+        }
+        .search_input, .search_button {
+            border: none;
+            outline: none;
+            background: transparent;
+        }
+        .search_input {
+            width: 100%;
+            height: 42px;
+            padding-left: 15px;    
+        }
+        .search_button {
+            height: 42px;
+            width: 42px;
+            position: absolute;
+            top: 0;
+            right: 0;
+            cursor: pointer;
+        }
+        .search_button:before {
+            content: "\f002";
+            font-family: FontAwesome;
+            font-size: 16px;
+            color: #F9F0DA;
+        }
+        .footer {
+            gap: 20px;
+            display: flex;
+            justify-content: space-between;
+            max-width: 1290px;
+            width: 100%;
+
+        }
+        .copyrights {
+            margin-left: auto;
+        }
+    </style>
+}

@@ -1,0 +1,32 @@
+package components
+
+templ CardBanner(header, description string) {
+    @CartBannerStyle("")
+    <div class="card_banner">
+        <h1 class="card_banner_description">{ header }</h1>
+        <h5 class="card_banner_description">{ description }</h5>
+    </div>
+}
+
+templ CartBannerStyle(imagePath string) {
+    <style>
+        .card_banner {
+            background-image: url({imagePath});
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            width: 320px;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(255, 255, 255, 0.5);
+            border-radius: 8px;
+        }
+        .card_banner_description {
+            color: white;
+            font-size: 3em;
+            text-align: center;            
+        }
+    </style>
+}

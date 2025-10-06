@@ -1,0 +1,23 @@
+package layout
+
+import "fiber/dz/views/widgets"
+
+templ Register() {
+    @RegisterFormStyle()
+    <div class="header">
+        @widgets.RegisterForm()
+        { children... }
+    </div>
+}
+
+templ RegisterFormStyle() {
+    <style>
+        .header {
+            display: flex;
+            justify-content: center;
+            background: #eeeaea;
+            flex-direction: column;
+            align-items: center;
+        }
+    </style>
+}
